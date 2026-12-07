@@ -484,6 +484,18 @@ body.visitor #writeBtn,body.visitor [data-edit],body.visitor [data-copyss],body.
 /* the pinout on the home page */
 .homepin .secth{display:flex;justify-content:space-between;align-items:baseline}
 .homepin .bench{margin-top:14px}.homepin .bench .pinhead{display:none}
+/* Recently: a list */
+.rlist{list-style:none;margin:10px 0 0;padding:0;counter-reset:r}
+.rlist li{border-bottom:1px solid var(--line)}
+.rlist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:16px 4px;text-decoration:none;color:var(--cream);transition:padding .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.rlist .rk{font:500 12.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.rlist .rt{font:400 26px/1.15 var(--serif);letter-spacing:-.005em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlist .rs{display:flex;gap:16px;align-items:baseline;font:italic 400 15.5px/1.3 var(--read);color:var(--dim);white-space:nowrap}
+.rlist .rs b{color:var(--amber);font-style:normal;font-weight:400;letter-spacing:2px}
+.rlist time{font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal}
+.rlist a:hover{padding-left:14px}.rlist a:hover .rt{color:var(--mint)}
+.rlist:hover a:not(:hover){color:var(--dim)}
+@media(max-width:700px){.rlist a{grid-template-columns:minmax(0,1fr);gap:4px}.rlist .rt{font-size:22px;white-space:normal}.rlist .rs{flex-wrap:wrap}}
 /* Top 4 */
 .top4{padding-top:8px}.top4.big{margin-top:26px}
 .t4w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 40px;padding-top:16px}
@@ -1231,7 +1243,12 @@ function vIndex(){
   <section class="view homepin"><div class="secth"><span class="lab">Pin configuration</span><span class="mono">U1 on a breadboard · tap a pin · <a class="tlink" href="#about">Full datasheet →</a></span></div>${pinout()}</section>
   ${topBand(['book','film','music'].filter(t=>D.media.some(m=>m.type===t)),false)}
   <section class="view"><div class="secth"><span class="lab">Recently</span></div>
-  <div class="thumbs feed">${feed.map(feedCard).join('')}</div></section>`;
+  <ol class="rlist">${feed.slice(0,5).map(feedRow).join('')}</ol></section>`;
+}
+function feedRow(f){
+  const o=f.o,when=f.d?esc(fdate(f.d)):'';
+  const [href,kind,title,sub,sig]=f.k==='r'?['#proj-'+o.id,'Lab · '+o.kind,o.title,o.status,projImg(o)]:f.k==='p'?['#post-'+o.id,o.src?'Substack':'Blog',o.title,(o.tags||[])[0]||'',postImg(o)]:['#item-'+o.id,TYPES[o.type].n,o.title,[o.by,o.rating?stars(o.rating):''].filter(Boolean).join(' · '),cover(o,240)];
+  return `<li><a href="${href}" data-sig="${esc(sig)}"><span class="rk">${esc(kind)}</span><span class="rt">${esc(title)}</span><span class="rs">${sub?`<span>${esc(sub).replace(/★/g,'<b>★</b>')}</span>`:''}<time>${when}</time></span></a></li>`;
 }
 function feedCard(f){
   if(f.k==='r')return projCard(f.o);
@@ -1634,8 +1651,8 @@ void main(){vec2 cell=floor(v*grid);vec3 c=texture2D(sc,(cell+.5)/grid).rgb;
 })();
 const sigLabel=()=>{const b=$('sigBtn');if(b){b.textContent=Sig.on?'Pause animation':'Play animation';b.setAttribute('aria-pressed',Sig.on)}};
 $('sigBtn')&&($('sigBtn').onclick=()=>{Sig.toggle();sigLabel()});sigLabel();
-document.addEventListener('pointerover',e=>{const el=e.target.closest('.card,.thumb');if(!el)return;const im=el.querySelector('img');if(im)Sig.hover(im.src)});
-document.addEventListener('pointerout',e=>{const el=e.target.closest('.card,.thumb');if(el&&!el.contains(e.relatedTarget))Sig.hover(null)});
+document.addEventListener('pointerover',e=>{const el=e.target.closest('.card,.thumb,.t4,[data-sig]');if(!el)return;const im=el.querySelector('img'),src=(im&&im.src)||el.dataset.sig;if(src)Sig.hover(src)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest('.card,.thumb,.t4,[data-sig]');if(el&&!el.contains(e.relatedTarget))Sig.hover(null)});
 
 /* ---------- shelf item overlay ---------- */
 let iovId=null,iovReturn=null;
