@@ -1190,12 +1190,21 @@ function postImg(p){
 }
 
 /* ---------- small helpers ---------- */
+const extLink=(u,label)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+// show "hackster.io/naveenbskumar/handwriting-…" rather than a full tracking-laden address
+function prettyUrl(u){const t=u.replace(/&amp;/g,'&').replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[?#]/)[0].replace(/\/$/,'');return esc(t.length>48?t.slice(0,46)+'…':t)}
 function md(src,opts){
   const blocks=[],slug=t=>'h-'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let fig=(opts&&opts.fig)||1;
   src=String(src||'').replace(/```(\w*)\n([\s\S]*?)```/g,(m,l,c)=>{blocks.push(`<pre>${l?`<span class="lang">${esc(l)}</span>`:''}<code>${esc(c.replace(/\n$/,''))}</code></pre>`);return `\n\n@@B${blocks.length-1}@@\n\n`});
   const inl=t=>{const codes=[];let h=esc(t).replace(/`([^`]+)`/g,(m,c)=>{codes.push(`<code>${c}</code>`);return `@@C${codes.length-1}@@`});
-    h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>');
-    return h.replace(/@@C(\d+)@@/g,(m,i)=>codes[+i])};
+    // links: [text](address); an empty address with an address as the text still works; bare addresses become links
+    const links=[];const keep=x=>{links.push(x);return `@@L${links.length-1}@@`};
+    h=h.replace(/\[([^\]]+)\] ?\(([^)\s]*)\)/g,(m,txt,url)=>{
+      let u=url;if(!/^https?:\/\/[^\s/]+\.[^\s]+/.test(u)){const t=txt.trim();u=/^https?:\/\/\S+\.\S+$/.test(t)?t:/^www\.\S+\.\S+$/.test(t)?'https://'+t:''}
+      if(!u)return txt;const label=/^(https?:\/\/|www\.)/.test(txt.trim())?prettyUrl(txt.trim()):txt;return keep(extLink(u,label))});
+    h=h.replace(/(^|[\s(>])((?:https?:\/\/|www\.)[^\s<]*[^\s<.,;:!?)'"\]])/g,(m,pre,u)=>pre+keep(extLink(/^www\./.test(u)?'https://'+u:u,prettyUrl(u))));
+    h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,'$1<i>$2</i>');
+    return h.replace(/@@L(\d+)@@/g,(m,i)=>links[+i]).replace(/@@C(\d+)@@/g,(m,i)=>codes[+i])};
   return src.split(/\n{2,}/).map(b=>{b=b.trim();if(!b)return '';
     let m=/^@@B(\d+)@@$/.exec(b);if(m)return blocks[+m[1]];
     m=/^!\[(.*?)\]\(art:(\w+)\)$/.exec(b);if(m&&ARTS[m[2]]){const n=++fig,k='fig'+m[2]+m[1];if(!artCache.has(k))artCache.set(k,svgURL(ARTS[m[2]](hash(m[1]))));return `<figure><img alt="" src="${artCache.get(k)}"><figcaption>Fig. ${n} · ${inl(m[1])}</figcaption></figure>`}
@@ -2046,7 +2055,10 @@ $('tools').addEventListener('click',e=>{
   if(b.id==='prevBtn'){preview=!preview;b.setAttribute('aria-pressed',preview);$('p-prev').innerHTML=md($('p-body').value)||'<p style="color:#999">Nothing to preview yet.</p>';$('p-prev').hidden=!preview;$('p-body').hidden=preview;return}
   const t=$('p-body'),s=t.selectionStart,en=t.selectionEnd,v=t.value,sel=v.slice(s,en),k=b.dataset.md;let ins,cur;
   if(k==='**'||k==='*'){ins=k+(sel||'text')+k;cur=s+k.length}
-  else if(k==='link'){ins='['+(sel||'link text')+'](https://)';cur=s+1}
+  else if(k==='link'){
+    if(/^(https?:\/\/|www\.)\S+$/.test(sel.trim())){const u=sel.trim();t.setRangeText('['+u+']('+(/^www\./.test(u)?'https://'+u:u)+')',s,en,'end');t.focus();saveDraft();toast('Link added');return}
+    const label=sel||'link text';t.setRangeText('['+label+'](https://)',s,en,'end');const at=s+label.length+3;t.setSelectionRange(sel?at:s+1,sel?at+8:s+1+label.length);t.focus();saveDraft();
+    toast(sel?'Paste the address over the highlighted https://':'Type the link text, then paste the address inside the brackets');return}
   else{const ls=v.lastIndexOf('\n',s-1)+1;t.setRangeText(k,ls,ls,'end');t.focus();saveDraft();return}
   t.setRangeText(ins,s,en,'select');t.setSelectionRange(cur,cur+(sel||ins.replace(/[*\[\]]|\(https:\/\/\)/g,'')).length);t.focus();saveDraft();
 });
