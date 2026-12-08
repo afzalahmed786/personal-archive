@@ -201,6 +201,11 @@ a.tile:hover>.lab::after{transform:translate(2px,-2px);color:var(--mint)}
 .prose p{margin:0 0 1em}
 .prose h3{font:400 clamp(27.5px,2.4vw,32px)/1.12 var(--serif);letter-spacing:-.01em;margin:1.6em 0 .45em;scroll-margin-top:100px}
 .prose h4{font:500 13px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:1.5em 0 .4em}
+.prose h5{font:italic 400 21px/1.25 var(--read);margin:1.3em 0 .3em}
+.prose .tablew{overflow-x:auto;margin:1.4em 0}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.prose th{font:500 12px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-align:left;opacity:.7;padding:8px 12px 8px 0;border-bottom:1px solid currentColor}
+.prose td{padding:9px 12px 9px 0;border-bottom:1px solid rgb(128 128 128/.25);vertical-align:top}
 .prose a{color:var(--red)}
 .prose b{font-weight:600}
 .prose ul,.prose ol{padding-left:1.25em;margin:0 0 1.1em}
@@ -1241,7 +1246,13 @@ function md(src,opts){
     m=/^!\[(.*?)\]\(art:(\w+)\)$/.exec(b);if(m&&ARTS[m[2]]){const n=++fig,k='fig'+m[2]+m[1];if(!artCache.has(k))artCache.set(k,svgURL(ARTS[m[2]](hash(m[1]))));return `<figure><img alt="" src="${artCache.get(k)}"><figcaption>Fig. ${n} · ${inl(m[1])}</figcaption></figure>`}
     const em=embedBlock(b,inl);if(em)return em;
     {const hm=/^\*\*([^*\n]{1,80})\*\*$/.exec(b);if(hm)return `<h3 id="${slug(hm[1])}">${inl(hm[1])}</h3>`}
+    {const hx=/^(#{3,6}) (.+)$/.exec(b);if(hx&&!b.includes('\n'))return `<h5>${inl(hx[2])}</h5>`}
     if(b.startsWith('## '))return `<h4>${inl(b.slice(3))}</h4>`;
+    // tables: | a | b | rows with a |---| line under the header
+    {const L=b.split('\n');if(L.length>=2&&L.every(l=>/^\s*\|.*\|\s*$/.test(l))&&/^\s*\|[\s:|-]+\|\s*$/.test(L[1])&&L[1].includes('-')){
+      const cells=l=>l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(c=>c.trim().replace(/\\\|/g,'|'));
+      const head=cells(L[0]),rows=L.slice(2).map(cells);
+      return `<div class="tablew"><table><thead><tr>${head.map(h=>`<th>${inl(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${head.map((_,i)=>`<td>${inl(r[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}}
     if(b.startsWith('# '))return `<h3 id="${slug(b.slice(2))}">${inl(b.slice(2))}</h3>`;
     if(b.startsWith('> '))return '<blockquote>'+inl(b.replace(/^> ?/gm,''))+'</blockquote>';
     if(b.split('\n').every(l=>/^- /.test(l)))return '<ul>'+b.split('\n').map(l=>'<li>'+inl(l.slice(2))+'</li>').join('')+'</ul>';
