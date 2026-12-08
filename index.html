@@ -450,6 +450,14 @@ body.reading #board{opacity:.5}
 /* synced Substack posts */
 .prose h1,.prose h2{font:400 clamp(27.5px,2.4vw,32px)/1.12 var(--serif);letter-spacing:-.01em;margin:1.6em 0 .45em}
 .prose img{max-width:100%;height:auto;border-radius:var(--r)}
+.prose figure.photo img{aspect-ratio:auto;object-fit:contain;max-height:80vh;background:rgb(0 0 0/.15)}
+.prose .gallery{display:grid;gap:10px;margin:1.8em 0}.prose .gallery.g2{grid-template-columns:1fr 1fr}.prose .gallery.g3{grid-template-columns:repeat(3,1fr)}
+.prose .gallery figure{margin:0}.prose .gallery figure.photo img{aspect-ratio:4/3;object-fit:cover;max-height:none}
+.prose figure.vid .ratio{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}.prose figure.vid .ratio.tall{aspect-ratio:9/16;max-width:360px;margin:0 auto}
+.prose figure.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prose figure.vid video{width:100%;border-radius:var(--r);background:#000;display:block}
+@media(max-width:600px){.prose .gallery.g3{grid-template-columns:1fr 1fr}}
+.tools .busy{opacity:.6;pointer-events:none}
 .prose hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
 .syncline{white-space:nowrap}
 .syncline .ok{color:var(--mint)}
@@ -651,7 +659,7 @@ body.visitor #writeBtn,body.visitor [data-edit],body.visitor [data-copyss],body.
         <textarea class="ttl" id="p-title" rows="1" placeholder="Title" aria-label="Title" style="margin-top:8px"></textarea>
         <div class="grid2"><label>Date<input id="p-date" type="date"></label><label>Tags<input id="p-tags" placeholder="robots, notebooks"></label></div>
         <div class="cimg"><img id="p-imgPrev" alt=""><label style="display:flex;align-items:center;gap:8px">Picture<select id="p-art"><option value="">Auto illustration</option><option value="scope">Oscilloscope</option><option value="notebook">Notebook</option><option value="camera">Camera</option><option value="chip">Chip</option><option value="reel">Film reel</option><option value="datasheet">Datasheet</option><option value="tram">Tram</option><option value="bug">Glitch</option></select></label><button type="button" class="tlink" id="p-upBtn">Upload a photo</button><button type="button" class="tlink" id="p-rmImg" hidden>Remove photo</button><input type="file" id="p-file" accept="image/*" hidden><input id="p-cap" placeholder="Caption (optional)" style="flex:1;min-width:160px"></div>
-        <div class="tools" id="tools"><button type="button" data-md="**" title="Bold">Bold</button><button type="button" data-md="*" title="Italic">Italic</button><button type="button" data-md="# " title="Heading">Heading</button><button type="button" data-md="link" title="Link">Link</button><button type="button" id="prevBtn" aria-pressed="false" style="margin-left:auto">Preview</button></div>
+        <div class="tools" id="tools"><button type="button" data-md="**" title="Bold">Bold</button><button type="button" data-md="*" title="Italic">Italic</button><button type="button" data-md="# " title="Heading">Heading</button><button type="button" data-md="link" title="Link">Link</button><button type="button" data-md="photo" title="Add photos (or paste / drop them into the text)">Photo</button><button type="button" data-md="video" title="Embed a YouTube, Vimeo or video link">Video</button><button type="button" id="prevBtn" aria-pressed="false" style="margin-left:auto">Preview</button></div>
         <textarea id="p-body" class="bodyta" aria-label="Chapter text" placeholder="Start writing. Blank lines make paragraphs; # for a heading."></textarea>
         <div class="preview prose drop" id="p-prev" hidden></div>
       </div>
@@ -1193,6 +1201,27 @@ function postImg(p){
 const extLink=(u,label)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 // show "hackster.io/naveenbskumar/handwriting-…" rather than a full tracking-laden address
 function prettyUrl(u){const t=u.replace(/&amp;/g,'&').replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[?#]/)[0].replace(/\/$/,'');return esc(t.length>48?t.slice(0,46)+'…':t)}
+// pictures and videos in posts: ![caption](address) lines, or an address alone on its line
+const IMG_URL=u=>/^https:\/\/\S+$/.test(u)||/^api\/upload\?id=[\w-]{6,20}$/.test(u);
+function videoEmbed(u){
+  let m=u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if(m)return `<div class="ratio${/shorts\//.test(u)?' tall':''}"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+  m=u.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/);
+  if(m)return `<div class="ratio"><iframe src="https://player.vimeo.com/video/${m[1]}?dnt=1" title="Video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  if(/^https:\/\/\S+\.(mp4|webm|mov|m4v)(\?\S*)?$/i.test(u))return `<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;
+  return '';
+}
+function embedBlock(b,inl){
+  const lines=b.split('\n').map(l=>l.trim()).filter(Boolean),pic=/^!\[(.*?)\]\((\S+?)\)$/,isImgUrl=u=>/^https:\/\/\S+\.(jpe?g|png|gif|webp|avif)(\?\S*)?$/i.test(u);
+  const items=lines.map(l=>{let m=pic.exec(l);if(m&&!/^art:/.test(m[2]))return {cap:m[1],u:m[2],pic:true};if(/^(https?:\/\/\S+|api\/upload\?id=[\w-]+)$/.test(l))return {cap:'',u:l};return null});
+  if(!items.length||items.some(x=>!x))return '';
+  const one=x=>{const v=videoEmbed(x.u);
+    if(v)return `<figure class="vid">${v}${x.cap?`<figcaption>${inl(x.cap)}</figcaption>`:''}</figure>`;
+    if(IMG_URL(x.u)&&(x.pic||isImgUrl(x.u)||/^api\/upload/.test(x.u)))return `<figure class="photo"><img alt="${esc(x.cap)}" loading="lazy" src="${esc(x.u)}">${x.cap?`<figcaption>${inl(x.cap)}</figcaption>`:''}</figure>`;
+    return null};
+  const out=items.map(one);if(out.some(x=>x===null))return '';
+  return out.length===1?out[0]:`<div class="gallery g${Math.min(out.length,3)}">${out.join('')}</div>`;
+}
 function md(src,opts){
   const blocks=[],slug=t=>'h-'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let fig=(opts&&opts.fig)||1;
   src=String(src||'').replace(/```(\w*)\n([\s\S]*?)```/g,(m,l,c)=>{blocks.push(`<pre>${l?`<span class="lang">${esc(l)}</span>`:''}<code>${esc(c.replace(/\n$/,''))}</code></pre>`);return `\n\n@@B${blocks.length-1}@@\n\n`});
@@ -1208,6 +1237,7 @@ function md(src,opts){
   return src.split(/\n{2,}/).map(b=>{b=b.trim();if(!b)return '';
     let m=/^@@B(\d+)@@$/.exec(b);if(m)return blocks[+m[1]];
     m=/^!\[(.*?)\]\(art:(\w+)\)$/.exec(b);if(m&&ARTS[m[2]]){const n=++fig,k='fig'+m[2]+m[1];if(!artCache.has(k))artCache.set(k,svgURL(ARTS[m[2]](hash(m[1]))));return `<figure><img alt="" src="${artCache.get(k)}"><figcaption>Fig. ${n} · ${inl(m[1])}</figcaption></figure>`}
+    const em=embedBlock(b,inl);if(em)return em;
     if(b.startsWith('## '))return `<h4>${inl(b.slice(3))}</h4>`;
     if(b.startsWith('# '))return `<h3 id="${slug(b.slice(2))}">${inl(b.slice(2))}</h3>`;
     if(b.startsWith('> '))return '<blockquote>'+inl(b.replace(/^> ?/gm,''))+'</blockquote>';
@@ -2055,6 +2085,8 @@ $('tools').addEventListener('click',e=>{
   if(b.id==='prevBtn'){preview=!preview;b.setAttribute('aria-pressed',preview);$('p-prev').innerHTML=md($('p-body').value)||'<p style="color:#999">Nothing to preview yet.</p>';$('p-prev').hidden=!preview;$('p-body').hidden=preview;return}
   const t=$('p-body'),s=t.selectionStart,en=t.selectionEnd,v=t.value,sel=v.slice(s,en),k=b.dataset.md;let ins,cur;
   if(k==='**'||k==='*'){ins=k+(sel||'text')+k;cur=s+k.length}
+  else if(k==='photo'){if(!SRV.on||!canEdit()){toast('Log in to add photos');return}photoIn.click();return}
+  else if(k==='video'){const ph='paste a YouTube, Vimeo or .mp4 link here',pre=s&&v[s-1]!=='\n'?'\n\n':'';t.setRangeText(pre+ph+'\n\n',s,en,'end');t.setSelectionRange(s+pre.length,s+pre.length+ph.length);t.focus();saveDraft();return}
   else if(k==='link'){
     if(/^(https?:\/\/|www\.)\S+$/.test(sel.trim())){const u=sel.trim();t.setRangeText('['+u+']('+(/^www\./.test(u)?'https://'+u:u)+')',s,en,'end');t.focus();saveDraft();toast('Link added');return}
     const label=sel||'link text';t.setRangeText('['+label+'](https://)',s,en,'end');const at=s+label.length+3;t.setSelectionRange(sel?at:s+1,sel?at+8:s+1+label.length);t.focus();saveDraft();
@@ -2062,6 +2094,28 @@ $('tools').addEventListener('click',e=>{
   else{const ls=v.lastIndexOf('\n',s-1)+1;t.setRangeText(k,ls,ls,'end');t.focus();saveDraft();return}
   t.setRangeText(ins,s,en,'select');t.setSelectionRange(cur,cur+(sel||ins.replace(/[*\[\]]|\(https:\/\/\)/g,'')).length);t.focus();saveDraft();
 });
+// photos: resized in the browser (max 1600px, JPEG) and uploaded, then placed at the cursor
+const photoIn=Object.assign(document.createElement('input'),{type:'file',accept:'image/*',multiple:true,hidden:true});document.body.appendChild(photoIn);
+photoIn.onchange=()=>{const fs=[...photoIn.files];photoIn.value='';addPhotos(fs)};
+async function shrink(file){
+  const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)throw new Error('That file isn’t a photo');
+  for(const [max,q] of [[1600,.84],[1400,.78],[1100,.72]]){const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',q);if(u.length<1300000)return u}
+  throw new Error('That photo is too large');
+}
+async function addPhotos(files){
+  files=files.filter(f=>/^image\//.test(f.type));if(!files.length)return;
+  if(!SRV.on||!canEdit()){toast('Log in to add photos');return}
+  const t=$('p-body'),tools=$('tools');tools.classList.add('busy');toast(files.length>1?`Uploading ${files.length} photos…`:'Uploading photo…');
+  const lines=[];try{for(const f of files){const r=await api('api/upload',{method:'POST',body:JSON.stringify({dataUrl:await shrink(f)})});lines.push(`![](${r.url})`)}}
+  catch(x){toast(x.message)}finally{tools.classList.remove('busy')}
+  if(!lines.length)return;const s=t.selectionStart,v=t.value,pre=s&&v[s-1]!=='\n'?'\n\n':(s&&v[s-2]!=='\n'?'\n':'');
+  t.setRangeText(pre+lines.join('\n')+'\n\n',s,t.selectionEnd,'end');const at=s+pre.length+2;t.setSelectionRange(at,at);t.focus();saveDraft();
+  toast(lines.length>1?'Photos added side by side. Type captions inside the [ ]':'Photo added. Type a caption inside the [ ]');
+}
+$('p-body').addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files)||[]].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addPhotos(fs)}});
+$('p-body').addEventListener('dragover',e=>{if([...e.dataTransfer.items||[]].some(i=>i.kind==='file'))e.preventDefault()});
+$('p-body').addEventListener('drop',e=>{const fs=[...e.dataTransfer.files||[]].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addPhotos(fs)}});
 const rs=$('rstars'),rAt=e=>{const b=rs.getBoundingClientRect();return Math.max(1,Math.min(10,Math.ceil((e.clientX-b.left)/b.width*10)))};
 rs.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('rson').style.width=rAt(e)*10+'%'});
 rs.addEventListener('pointerleave',()=>setRate(lrate));
