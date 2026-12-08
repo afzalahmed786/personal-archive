@@ -1205,6 +1205,7 @@ function prettyUrl(u){const t=u.replace(/&amp;/g,'&').replace(/^https?:\/\//,'')
 const UPL=/^api\/upload\?(id=[\w-]{6,20}|p=media\/[\w-]{6,40}\.(jpg|png|webp|gif|mp4|mov|webm|m4v))$/;
 const IMG_URL=u=>/^https:\/\/\S+$/.test(u)||(UPL.test(u)&&!/\.(mp4|mov|webm|m4v)$/.test(u));
 function videoEmbed(u){
+  if(/^(www\.|m\.)?(youtube\.com|youtu\.be|vimeo\.com)\//i.test(u))u='https://'+u;
   let m=u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
   if(m)return `<div class="ratio${/shorts\//.test(u)?' tall':''}"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
   m=u.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/);
@@ -1214,7 +1215,7 @@ function videoEmbed(u){
 }
 function embedBlock(b,inl){
   const lines=b.split('\n').map(l=>l.trim()).filter(Boolean),pic=/^!\[(.*?)\]\((\S+?)\)$/,isImgUrl=u=>/^https:\/\/\S+\.(jpe?g|png|gif|webp|avif)(\?\S*)?$/i.test(u);
-  const items=lines.map(l=>{let m=pic.exec(l);if(m&&!/^art:/.test(m[2]))return {cap:m[1],u:m[2],pic:true};if(/^https?:\/\/\S+$/.test(l)||UPL.test(l))return {cap:'',u:l};return null});
+  const items=lines.map(l=>{let m=pic.exec(l);if(m&&!/^art:/.test(m[2]))return {cap:m[1],u:m[2],pic:true};if(/^https?:\/\/\S+$/.test(l)||UPL.test(l)||/^(www\.|m\.)?(youtube\.com|youtu\.be|vimeo\.com)\/\S+$/i.test(l))return {cap:'',u:l};return null});
   if(!items.length||items.some(x=>!x))return '';
   const one=x=>{const v=videoEmbed(x.u);
     if(v)return `<figure class="vid">${v}${x.cap?`<figcaption>${inl(x.cap)}</figcaption>`:''}</figure>`;
@@ -1225,7 +1226,7 @@ function embedBlock(b,inl){
 }
 function md(src,opts){
   const blocks=[],slug=t=>'h-'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let fig=(opts&&opts.fig)||1;
-  src=String(src||'').replace(/```(\w*)\n([\s\S]*?)```/g,(m,l,c)=>{blocks.push(`<pre>${l?`<span class="lang">${esc(l)}</span>`:''}<code>${esc(c.replace(/\n$/,''))}</code></pre>`);return `\n\n@@B${blocks.length-1}@@\n\n`});
+  src=String(src||'').replace(/\r/g,'').replace(/^[ \t\u00a0]+$/gm,'').replace(/```(\w*)\n([\s\S]*?)```/g,(m,l,c)=>{blocks.push(`<pre>${l?`<span class="lang">${esc(l)}</span>`:''}<code>${esc(c.replace(/\n$/,''))}</code></pre>`);return `\n\n@@B${blocks.length-1}@@\n\n`});
   const inl=t=>{const codes=[];let h=esc(t).replace(/`([^`]+)`/g,(m,c)=>{codes.push(`<code>${c}</code>`);return `@@C${codes.length-1}@@`});
     // links: [text](address); an empty address with an address as the text still works; bare addresses become links
     const links=[];const keep=x=>{links.push(x);return `@@L${links.length-1}@@`};
