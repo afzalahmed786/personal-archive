@@ -648,7 +648,7 @@ body.visitor #writeBtn,body.visitor [data-edit],body.visitor [data-copyss],body.
 <canvas id="sig" aria-hidden="true"></canvas>
 <svg id="board" aria-hidden="true"></svg>
 <main class="wrap" id="main"></main>
-<footer class="foot wrap mono"><span id="footnote">This is sample content. <button id="clearBtn">Clear it</button><button id="resetBtn" hidden>Restore sample</button></span><span><span class="syncline" id="syncline"></span> <span id="acct"></span> <button id="sigBtn" aria-pressed="true">Pause animation</button></span></footer>
+<footer class="foot wrap mono"><span id="footnote" hidden>This is sample content. <button id="clearBtn">Clear it</button><button id="resetBtn" hidden>Restore sample</button></span><span><span class="syncline" id="syncline"></span> <span id="acct"></span> <button id="sigBtn" aria-pressed="true">Pause animation</button></span></footer>
 
 <dialog id="comp" aria-label="Write">
   <form id="cform">
@@ -1240,6 +1240,7 @@ function md(src,opts){
     let m=/^@@B(\d+)@@$/.exec(b);if(m)return blocks[+m[1]];
     m=/^!\[(.*?)\]\(art:(\w+)\)$/.exec(b);if(m&&ARTS[m[2]]){const n=++fig,k='fig'+m[2]+m[1];if(!artCache.has(k))artCache.set(k,svgURL(ARTS[m[2]](hash(m[1]))));return `<figure><img alt="" src="${artCache.get(k)}"><figcaption>Fig. ${n} · ${inl(m[1])}</figcaption></figure>`}
     const em=embedBlock(b,inl);if(em)return em;
+    {const hm=/^\*\*([^*\n]{1,80})\*\*$/.exec(b);if(hm)return `<h3 id="${slug(hm[1])}">${inl(hm[1])}</h3>`}
     if(b.startsWith('## '))return `<h4>${inl(b.slice(3))}</h4>`;
     if(b.startsWith('# '))return `<h3 id="${slug(b.slice(2))}">${inl(b.slice(2))}</h3>`;
     if(b.startsWith('> '))return '<blockquote>'+inl(b.replace(/^> ?/gm,''))+'</blockquote>';
@@ -1970,7 +1971,7 @@ function acctLine(){
   else if(SRV.owner)el.innerHTML=`${saveNote} Personal view · <button class="tlink" id="pvBtn">See guest view</button>${localCopy()?` · <button class="tlink" id="impLocal">Import this browser’s data</button>`:''} · <button class="tlink" id="logoutBtn">Log out</button> ·`;
   else el.innerHTML=SRV.loginReady?`<button class="tlink" id="loginBtn">Log in</button> ·`:'';
 }
-function ownerUI(){document.body.classList.toggle('visitor',SRV.on&&!canEdit());acctLine();$('footnote').hidden=!D.sample||(SRV.on&&!canEdit())}
+function ownerUI(){document.body.classList.toggle('visitor',SRV.on&&!canEdit());acctLine();$('footnote').hidden=!D.sample||!SRV.on||!canEdit()}
 function openLogin(){if(!SRV.on||!SRV.loginReady){toast('Writing needs the site’s own server. See README.');return}
   $('loginMsg').textContent='';$('loginPw').value='';
   $('gLogin').hidden=$('gOr').hidden=!SRV.google;$('gOr').hidden=!SRV.google||!SRV.password;
@@ -2028,7 +2029,7 @@ function render(){
   const tab=v==='post'?'blogs':v==='item'?'shelf':v==='proj'?'lab':v;
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('back').hidden=!(v==='post'||v==='item'||v==='proj');$('back').href=v==='item'?'#shelf':v==='post'?'#blogs':v==='proj'?'#lab':'#index';
-  $('footnote').hidden=!D.sample;
+  $('footnote').hidden=!D.sample||!SRV.on&&/^https?:$/.test(location.protocol)||(SRV.on&&!canEdit());
   if(openId)requestAnimationFrame(()=>openItem(openId));
   clearInterval(benchTimer);if(v==='index')benchStart();
   requestAnimationFrame(()=>requestAnimationFrame(drawBoard));
@@ -2115,7 +2116,29 @@ async function addPhotos(files){
   t.setRangeText(pre+lines.join('\n')+'\n\n',s,t.selectionEnd,'end');const at=s+pre.length+2;t.setSelectionRange(at,at);t.focus();saveDraft();
   toast(lines.length>1?'Photos added side by side. Type captions inside the [ ]':'Photo added. Type a caption inside the [ ]');
 }
-$('p-body').addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files)||[]].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addPhotos(fs)}});
+function htmlToMd(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const walk=n=>{if(n.nodeType===3)return n.nodeValue.replace(/\s+/g,' ');if(n.nodeType!==1)return '';
+    const t=n.tagName.toLowerCase(),inner=()=>[...n.childNodes].map(walk).join('');
+    if(/^(script|style|meta|title|head)$/.test(t))return '';
+    const st=(n.getAttribute('style')||'').toLowerCase(),boldStyle=/font-weight:\s*(bold|[6-9]00)/.test(st)&&t==='span',italStyle=/font-style:\s*italic/.test(st)&&t==='span';
+    if(/^h[1-3]$/.test(t))return '\n\n# '+inner().trim()+'\n\n';
+    if(/^h[4-6]$/.test(t))return '\n\n**'+inner().trim()+'**\n\n';
+    if(t==='b'&&/docs-internal-guid/.test(n.id||''))return inner(); // Google Docs wraps everything in a <b>
+    if(t==='strong'||t==='b'||boldStyle){const x=inner();return x.trim()?x.replace(/^(\s*)(.*?)(\s*)$/s,'$1**$2**$3'):x}
+    if(t==='em'||t==='i'||italStyle){const x=inner();return x.trim()?x.replace(/^(\s*)(.*?)(\s*)$/s,'$1*$2*$3'):x}
+    if(t==='a'){const h=n.getAttribute('href')||'',x=inner().trim();return /^https?:\/\//.test(h)?`[${x||h}](${h})`:x}
+    if(t==='br')return '\n';
+    if(t==='li')return '\n'+(n.parentNode&&n.parentNode.tagName==='OL'?([...n.parentNode.children].indexOf(n)+1)+'. ':'- ')+inner().trim();
+    if(t==='ul'||t==='ol')return '\n'+inner()+'\n\n';
+    if(t==='img')return '';
+    if(/^(p|div|section|article|blockquote|pre|tr)$/.test(t))return '\n\n'+inner().trim()+'\n\n';
+    return inner()};
+  return walk(doc.body).replace(/\*\*\s*\*\*/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+$('p-body').addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files)||[]].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addPhotos(fs);return}
+  const h=e.clipboardData&&e.clipboardData.getData('text/html');if(!h||!/<(b|strong|em|i|a|h\d|li)\b|font-weight/i.test(h))return;
+  const m=htmlToMd(h);if(!m)return;e.preventDefault();const t=e.target;t.setRangeText(m,t.selectionStart,t.selectionEnd,'end');saveDraft();toast('Pasted with formatting kept')});
 $('p-body').addEventListener('dragover',e=>{if([...e.dataTransfer.items||[]].some(i=>i.kind==='file'))e.preventDefault()});
 $('p-body').addEventListener('drop',e=>{const fs=[...e.dataTransfer.files||[]].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addPhotos(fs)}});
 const rs=$('rstars'),rAt=e=>{const b=rs.getBoundingClientRect();return Math.max(1,Math.min(10,Math.ceil((e.clientX-b.left)/b.width*10)))};
