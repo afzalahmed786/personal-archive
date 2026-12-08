@@ -659,7 +659,7 @@ body.visitor #writeBtn,body.visitor [data-edit],body.visitor [data-copyss],body.
         <textarea class="ttl" id="p-title" rows="1" placeholder="Title" aria-label="Title" style="margin-top:8px"></textarea>
         <div class="grid2"><label>Date<input id="p-date" type="date"></label><label>Tags<input id="p-tags" placeholder="robots, notebooks"></label></div>
         <div class="cimg"><img id="p-imgPrev" alt=""><label style="display:flex;align-items:center;gap:8px">Picture<select id="p-art"><option value="">Auto illustration</option><option value="scope">Oscilloscope</option><option value="notebook">Notebook</option><option value="camera">Camera</option><option value="chip">Chip</option><option value="reel">Film reel</option><option value="datasheet">Datasheet</option><option value="tram">Tram</option><option value="bug">Glitch</option></select></label><button type="button" class="tlink" id="p-upBtn">Upload a photo</button><button type="button" class="tlink" id="p-rmImg" hidden>Remove photo</button><input type="file" id="p-file" accept="image/*" hidden><input id="p-cap" placeholder="Caption (optional)" style="flex:1;min-width:160px"></div>
-        <div class="tools" id="tools"><button type="button" data-md="**" title="Bold">Bold</button><button type="button" data-md="*" title="Italic">Italic</button><button type="button" data-md="# " title="Heading">Heading</button><button type="button" data-md="link" title="Link">Link</button><button type="button" data-md="photo" title="Add photos (or paste / drop them into the text)">Photo</button><button type="button" data-md="video" title="Upload a video, or paste a YouTube / Vimeo link on its own line">Video</button><button type="button" id="prevBtn" aria-pressed="false" style="margin-left:auto">Preview</button></div>
+        <div class="tools" id="tools"><button type="button" data-md="**" title="Bold">Bold</button><button type="button" data-md="*" title="Italic">Italic</button><button type="button" data-md="# " title="Heading">Heading</button><button type="button" data-md="link" title="Link">Link</button><button type="button" data-md="photo" title="Add photos (or paste / drop them into the text)">Photo</button><button type="button" id="prevBtn" aria-pressed="false" style="margin-left:auto">Preview</button></div>
         <textarea id="p-body" class="bodyta" aria-label="Chapter text" placeholder="Start writing. Blank lines make paragraphs; # for a heading."></textarea>
         <div class="preview prose drop" id="p-prev" hidden></div>
       </div>
@@ -2087,8 +2087,6 @@ $('tools').addEventListener('click',e=>{
   const t=$('p-body'),s=t.selectionStart,en=t.selectionEnd,v=t.value,sel=v.slice(s,en),k=b.dataset.md;let ins,cur;
   if(k==='**'||k==='*'){ins=k+(sel||'text')+k;cur=s+k.length}
   else if(k==='photo'){if(!SRV.on||!canEdit()){toast('Log in to add photos');return}photoIn.click();return}
-  else if(k==='video'){if(SRV.on&&canEdit()){videoIn.click();toast('Pick a video, or paste a YouTube / Vimeo link on its own line');return}
-    const ph='paste a YouTube, Vimeo or .mp4 link here',pre=s&&v[s-1]!=='\n'?'\n\n':'';t.setRangeText(pre+ph+'\n\n',s,en,'end');t.setSelectionRange(s+pre.length,s+pre.length+ph.length);t.focus();saveDraft();return}
   else if(k==='link'){
     if(/^(https?:\/\/|www\.)\S+$/.test(sel.trim())){const u=sel.trim();t.setRangeText('['+u+']('+(/^www\./.test(u)?'https://'+u:u)+')',s,en,'end');t.focus();saveDraft();toast('Link added');return}
     const label=sel||'link text';t.setRangeText('['+label+'](https://)',s,en,'end');const at=s+label.length+3;t.setSelectionRange(sel?at:s+1,sel?at+8:s+1+label.length);t.focus();saveDraft();
@@ -2099,16 +2097,7 @@ $('tools').addEventListener('click',e=>{
 // photos: resized in the browser (max 1600px, JPEG) and uploaded, then placed at the cursor
 const photoIn=Object.assign(document.createElement('input'),{type:'file',accept:'image/*',multiple:true,hidden:true});document.body.appendChild(photoIn);
 photoIn.onchange=()=>{const fs=[...photoIn.files];photoIn.value='';addPhotos(fs)};
-// videos go straight from this device to the Blob store through a short-lived signed link
-const videoIn=Object.assign(document.createElement('input'),{type:'file',accept:'video/mp4,video/quicktime,video/webm,video/x-m4v',hidden:true});document.body.appendChild(videoIn);
-videoIn.onchange=async()=>{const f=videoIn.files[0];videoIn.value='';if(!f)return;
-  const tools=$('tools');tools.classList.add('busy');
-  try{const r=await api('api/upload',{method:'POST',body:JSON.stringify({video:{name:f.name,type:f.type||'video/mp4',size:f.size}})});
-    await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',r.uploadUrl);x.setRequestHeader('Content-Type',f.type||'video/mp4');
-      let lastT=0;x.upload.onprogress=e=>{if(e.lengthComputable&&Date.now()-lastT>400){lastT=Date.now();toast(`Uploading video ${Math.round(e.loaded/e.total*100)}%`)}};
-      x.onload=()=>x.status<300?ok():no(new Error('Upload failed ('+x.status+')'));x.onerror=()=>no(new Error('Upload failed'));x.send(f)});
-    const t=$('p-body'),s=t.selectionStart,v=t.value,pre=s&&v[s-1]!=='\n'?'\n\n':'';t.setRangeText(pre+r.url+'\n\n',s,t.selectionEnd,'end');t.focus();saveDraft();toast('Video added')}
-  catch(x){toast(x.message)}finally{tools.classList.remove('busy')}};
+
 async function shrink(file){
   const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)throw new Error('That file isn’t a photo');
   for(const [max,q] of [[1600,.84],[1400,.78],[1100,.72]]){const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
