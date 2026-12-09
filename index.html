@@ -743,6 +743,47 @@ body:not(.g-work) .gview{cursor:default}
 .gxr .open{display:inline-block;margin-top:10px;padding:6px 12px;border:1px solid var(--gacc);border-radius:999px;font:500 13px var(--sans);color:var(--gacc)}
 .gxh{margin-top:20px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gfaint);padding-bottom:8px;border-bottom:1px solid var(--gln)}
 .gxall{margin-left:10px;padding:2px 10px;border:1px solid var(--gln);border-radius:999px;background:none;font:500 11px var(--sans);color:var(--gtx);cursor:pointer}
+.gexp{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:24px 28px 20px}
+.gxhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 20px;flex-wrap:wrap}
+.gxhead .gt{margin:8px 0 0;font:400 42px/.98 var(--serif);letter-spacing:-.01em}
+.gxtools{display:flex;align-items:center;gap:6px;padding:6px;background:var(--gui);border:1px solid var(--gln);border-radius:8px}
+.gxb{height:30px;min-width:30px;padding:0 11px;border:1px solid #3a4050;border-radius:5px;background:var(--gui2);color:var(--gtx);font:500 13px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.gxb:hover{border-color:var(--gacc)}.gxb[aria-pressed=true]{background:var(--gacc);border-color:var(--gacc);color:#06120d}
+.gxb kbd{margin-left:4px;font:400 10px var(--mono);opacity:.6}.gxplay{min-width:88px}
+.gxsep{width:1px;height:20px;margin:0 4px;background:var(--gln)}
+.gxrange{padding:0 8px;font:500 12px var(--mono);color:var(--gacc);text-align:right}
+.gexp .gtd{flex:1;min-height:400px;position:relative;display:flex;flex-direction:column}
+.gxplot{flex:1;min-height:0;position:relative;overflow:hidden;cursor:crosshair;touch-action:none;user-select:none}
+.gexp .gtd .gxplot svg{position:absolute;inset:0;width:100%;height:100%}
+.gxplot.grab{cursor:grabbing}
+.gxruler{fill:#0d0f14;cursor:col-resize}
+.gxmini{height:40px;border-top:1px solid var(--gln);background:#0d0f14;cursor:pointer;touch-action:none;user-select:none}
+.gexp .gtd .gxmini svg{width:100%;height:40px}
+.gxwin{fill:#19e6a2;fill-opacity:.1;stroke:#19e6a2;stroke-width:1.2;cursor:grab}
+.gxfoot{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;border-top:1px solid var(--gln);font:400 11.5px var(--mono);color:var(--gfaint)}
+.gxt{font:400 11.5px var(--mono);fill:#7d8292;pointer-events:none}.gxt.M{font-weight:600;fill:#d6d2c4}
+.gxmt{font:400 10px var(--mono);fill:#7d8292;pointer-events:none}
+.gxn{font:500 13px var(--mono);fill:#e9e4d6;transition:fill .2s}.gxo{font:400 11.5px var(--sans);fill:#8d92a1}
+.gtl{cursor:pointer}.gtl.on .gxn,.gtl.live .gxn{fill:var(--gacc)}
+.gtrow .w{stroke:var(--c);stroke-opacity:.7;stroke-width:2}
+.gtrow .hi{fill:var(--c);opacity:.08}
+.gtrow:hover .w,.gtrow.on .w,.gtrow.live .w{stroke:var(--c);stroke-opacity:1;stroke-width:2.6}
+.gtrow:hover .hi,.gtrow.on .hi,.gtrow.live .hi{fill:var(--c);opacity:.2}
+.gtrow.sel .w{stroke-width:3.2}.gtrow.sel .hi{opacity:.3}
+.gxin{font:600 13px var(--sans);fill:var(--c);pointer-events:none}.gxin .d{font:400 11.5px var(--mono);fill:#cfcbbe;fill-opacity:.85}
+.gevl{stroke-dasharray:2 4;stroke-opacity:0;transition:stroke-opacity .2s}.gev:hover .gevl,.gev.on .gevl,.gev.live .gevl{stroke-opacity:.65}
+.gev.live path{transform:scale(1.3)}.gxe.hid{opacity:0;transition:opacity .15s}.gev:hover .gxe.hid,.gev.on .gxe.hid,.gev.live .gxe.hid{opacity:1}
+.gxe{font:500 12px var(--sans);fill:#d6d2c4;paint-order:stroke;stroke:#111319;stroke-width:4px;pointer-events:none}
+.gev.ping path{animation:gxping .9s ease-out}@keyframes gxping{0%{transform:scale(2.4);opacity:.4}100%{transform:scale(1);opacity:1}}
+.gxnow{font:600 10.5px var(--mono);letter-spacing:.08em;fill:#f0c060;pointer-events:none}
+.gxnote{font:italic 400 19px var(--serif);fill:#f0c060;pointer-events:none}
+#gxcl{stroke:#19e6a2;stroke-width:1;pointer-events:none}#gxcb{fill:#19e6a2}#gxct{font:600 11.5px var(--mono);fill:#06120d}
+#gxcur{pointer-events:none}#gxsel{fill:#19e6a2;fill-opacity:.08;stroke:#19e6a2;stroke-opacity:.6;pointer-events:none}
+.gxread{position:absolute;z-index:3;pointer-events:none;min-width:210px;max-width:320px;padding:10px 12px;background:rgb(17 19 25/.95);border:1px solid #3a4050;border-radius:8px;box-shadow:0 14px 30px rgb(0 0 0/.45);font:400 13px/1.45 var(--sans);color:#cfcbbe}
+.gxread b{display:block;margin-bottom:6px;font:600 12px var(--mono);color:var(--gacc)}
+.gxread span{display:block;padding:2px 0}.gxread i{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:2px}
+.gxread em{font-style:normal;font-weight:600;color:var(--gtx)}.gxread .dim{color:var(--gdim)}.gxread .ev{color:#f0c060}
+.gxr.live{background:#141a1f;box-shadow:inset 3px 0 0 #3a4050}.gxr.sel.live{box-shadow:inset 3px 0 0 var(--gacc)}
 /* about dashboard */
 .gbento{display:grid;grid-template-columns:330px minmax(0,1fr);grid-auto-rows:auto;gap:14px;padding:16px}
 .gbw{background:rgb(17 19 25/.95);border:1px solid #333847;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -786,6 +827,7 @@ body:not(.g-work) .gxy,body:not(.g-work) .ghint{display:none}
   .gme{grid-row:auto}.glp,.gpage{padding:24px 16px}.glp h2.gt{font-size:44px}
   .gstatus{flex-wrap:wrap;white-space:normal;padding:8px 14px}
   .ghint,.gxy{display:none}
+  .gexp{height:auto;padding:22px 14px}.gexp .gtd{flex:none;height:72vh;min-height:440px}.gxfoot span:first-child{display:none}.gxhead .gt{font-size:38px}.gxrange{display:none}
   body.g-split .gbody{display:flex;flex-direction:column}body.g-split .gmain{order:1}body.g-split .gright{order:2}
   .gdwg{display:none}.gcard.feat .th{height:200px}
 }
@@ -2394,37 +2436,115 @@ const XS=[['VIT_BTECH','B.Tech, ECE (VLSI)','VIT Chennai',2022.67,2026.6,'Sep 20
  ['RISE_NITT','Research intern','RISE Lab, NIT Trichy',2025.33,2025.46,'May – Jun 2025','Hardware acceleration of a CNN on an FPGA.',['Trained a 6,867-parameter cervical-cell CNN and generated its RTL with hls4ml for a PYNQ-Z2.','Cut memory from 103% to 97.1% and DSPs from 165% to 90% with 50% structured pruning and 6-bit weights, at 91.3% accuracy.'],'CNN on FPGA'],
  ['PLANYS_RND','R&D intern','Planys Technologies',2026.08,2026.6,'Feb – Aug 2026','Vision and firmware for underwater and defence vehicles.',['Replaced per-frame template matching in an AUV tracker with CSRT and a Kalman filter: 8 → 22 fps on a Raspberry Pi.','Wrote Cortex-M7 instrument-cluster firmware: timer-interrupt SPI ADC sampling, ring-buffer RMS, zero-crossing speed and RPM, LUT calibration.'],'AUV tracker']];
 const XE=[[2024.62,'DePondFi ’24 finalist','~2024','One of five teams to present at NCVPRIPG, IIST Thiruvananthapuram, for a model that locates key points on fish in pond images.','#e9e4d6',''],[2025.55,'JMUI paper','2025','Second author: a wearable gesture-driven mathematics learning system for persons with disabilities.','#19e6a2','MathGesture'],[2026.25,'Patent filed','2026','IN 202641116030, first inventor: wearable cognitive-motor rehabilitation assessment.','#f0c060','MathGesture'],[2026.42,'Sci. Reports submitted','2026','First author: adaptive split computing for privacy-preserving text-to-image diffusion. Under review.','#19e6a2','Split diffusion'],[2026.55,'Tapeout','2026','RV32I core submitted for tapeout on Sky130.','#c86bff','RV32I core']];
-let gxSel=null,gx0=2022.5,gx1=2027,gxAnim=0;
+const XC=['#3fbf6f','#4f7cff','#c86bff','#e0533d','#f0c060','#19e6a2'];
+const GXD0=2022.25,GXD1=2027.25,GXFIT=[2022.5,2027],GXMN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const GXNOW=(()=>{const d=new Date();return d.getFullYear()+(d.getMonth()+(d.getDate()-1)/31)/12})();
+let gxSel=null,gx0=GXFIT[0],gx1=GXFIT[1],gxAnim=0,gxCur=null,gxPlayT=null,gxPlayRaf=0,gxDragS=null,gxRO=null,gxGeo=null;
 const gxProj=title=>title&&D.projects.find(p=>normT(p.title)===normT(title));
-function vExperience(){return `<section class="glp"><span class="gk">EXPERIENCE · experience.vcd</span><h2 class="gt">Where the time went</h2><p class="glede">Each line is high while a role was active; diamonds are releases. Click a role and the diagram zooms to it while the panel opens its details. ↑ ↓ step through them.</p><div class="gtd" id="gxsvg"></div><p class="gnote" style="margin-top:12px">Dates marked ~ are approximate until confirmed.</p></section>`}
-function gxDraw(){const host=$('gxsvg');if(!host)return;const L=200,Wd=1100,TW=Wd-L-20,RH=46,T0=44,Ht=T0+XS.length*RH+74,X=t=>L+(t-gx0)/(gx1-gx0)*TW,MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  let g=`<defs><clipPath id="gxclip"><rect x="${L}" y="0" width="${TW}" height="${Ht}"/></clipPath></defs>`;const span=gx1-gx0,stM=span>3?12:span>1.2?3:1;
-  for(let m=Math.ceil(gx0*12/stM)*stM;m<=gx1*12;m+=stM){const t=m/12,yr=Math.floor(t+1e-6),mo=Math.round((t-yr)*12)%12,major=mo===0,x=X(t);g+=`<line x1="${x}" y1="${major?20:36}" x2="${x}" y2="${Ht-30}" stroke="#e9e4d6" stroke-opacity="${major?.2:.07}"/>`;if(major||stM<12)g+=`<text x="${x+5}" y="30" font-family="IBM Plex Mono" font-size="11.5" fill="${major?'#c9cdd8':'#7d8292'}">${major?yr:MN[mo]}</text>`}
+const gxFmt=t=>{const y=Math.floor(t+1e-9),m=Math.max(0,Math.min(11,Math.floor((t-y)*12+1e-9)));return GXMN[m]+' '+y};
+const gxRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vExperience(){return `<section class="gexp">
+  <div class="gxhead"><div><span class="gk">EXPERIENCE · experience.vcd · ${XS.length} signals · ${XE.length} releases</span><h2 class="gt">Where the time went</h2></div>
+  <div class="gxtools" role="toolbar" aria-label="Timeline controls"><button class="gxb gxplay" id="gxPlay" type="button" aria-pressed="false" title="Play through the years (Space)">▶ Play</button><span class="gxsep"></span><button class="gxb" id="gxOut" type="button" title="Zoom out (−)" aria-label="Zoom out">−</button><button class="gxb" id="gxIn" type="button" title="Zoom in (+)" aria-label="Zoom in">+</button><button class="gxb" id="gxFit" type="button" title="Show everything (F)">Fit <kbd>F</kbd></button><span class="gxrange" id="gxrange"></span></div></div>
+  <div class="gtd" id="gxbox"><div class="gxplot" id="gxsvg"></div><div class="gxread" id="gxread" hidden></div><div class="gxmini" id="gxmini" title="Overview: drag the window to move through time"></div>
+  <div class="gxfoot"><span>hover to probe · scroll to zoom · drag to pan · drag along the ruler to zoom to a range · click a signal to open it · ↑ ↓ step · space plays</span><span>~ approximate date</span></div></div></section>`}
+function gxClamp(a,b){const s=Math.min(GXD1-GXD0,Math.max(.25,b-a)),c=(a+b)/2;a=c-s/2;b=c+s/2;if(a<GXD0){b+=GXD0-a;a=GXD0}if(b>GXD1){a-=b-GXD1;b=GXD1}return [a,b]}
+function gxDraw(){const host=$('gxsvg');if(!host)return;const Wd=Math.max(300,host.clientWidth),Ht=Math.max(300,host.clientHeight);
+  const narrow=Wd<640,L=narrow?92:214,R=16,TW=Wd-L-R,AX=34,EV=74,RH=(Ht-AX-EV)/XS.length,X=t=>L+(t-gx0)/(gx1-gx0)*TW;
+  gxGeo={Wd,Ht,L,R,TW,AX,EV,RH,X,T:x=>gx0+(x-L)/TW*(gx1-gx0)};
+  const span=gx1-gx0,lab=span>3?12:span>1.2?3:1,minor=span>3?3:1,sel=(k,i)=>!!gxSel&&gxSel[0]===k&&gxSel[1]===i;
+  let g=`<defs><clipPath id="gxclip"><rect x="${L}" y="0" width="${TW}" height="${Ht}"/></clipPath></defs><rect class="gxruler" x="${L}" y="0" width="${TW}" height="${AX}"/>`;
+  XS.forEach((s,i)=>{if(i%2)g+=`<rect x="0" y="${AX+i*RH}" width="${Wd}" height="${RH}" fill="#fff" fill-opacity=".018"/>`});
+  for(let m=Math.ceil(gx0*12/minor)*minor;m<=gx1*12;m+=minor){const t=m/12,x=X(t),yr=Math.floor(t+1e-6),mo=((m%12)+12)%12,major=mo===0,lb=m%lab===0;
+    g+=`<line x1="${x}" y1="${major?4:lb?20:27}" x2="${x}" y2="${Ht-EV+(major?EV-8:4)}" stroke="#e9e4d6" stroke-opacity="${major?.17:lb?.08:.035}"/>`;
+    if(lb&&x>L-2&&x<Wd-34)g+=`<text x="${x+5}" y="22" class="gxt${major?' M':''}">${major?yr:GXMN[mo]}</text>`}
   g+='<g clip-path="url(#gxclip)">';
-  XS.forEach((s,i)=>{const y=T0+i*RH,hi=y+12,lo=y+34,a=X(s[3]),b=X(s[4]),k=6,on=gxSel&&gxSel[0]==='r'&&gxSel[1]===i;g+=`<g class="gtrow${on?' on sel':''}" data-i="${i}"><rect x="0" y="${y}" width="${Wd}" height="${RH}" fill="transparent"/><rect class="hi" x="${a}" y="${hi}" width="${Math.max(0,b-a)}" height="${lo-hi}"/><path class="w" d="M${L-40} ${lo} H${a-k} L${a+k} ${hi} H${b-k} L${b+k} ${lo} H${Wd+40}"/></g>`});
-  const ey=T0+XS.length*RH+24;g+=`<line x1="${L}" y1="${ey}" x2="${Wd-20}" y2="${ey}" stroke="#e9e4d6" stroke-opacity=".25"/>`;
-  XE.forEach((e,i)=>{const x=X(e[0]),on=gxSel&&gxSel[0]==='e'&&gxSel[1]===i;g+=`<g class="gev${on?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${gEsc(e[1])}"><rect x="${x-14}" y="${ey-16}" width="28" height="32" fill="transparent"/><path d="M${x} ${ey-9} L${x+8} ${ey} L${x} ${ey+9} L${x-8} ${ey} Z" fill="${e[4]}"/></g>`});
-  if(span>3)g+=`<text x="${X(2025.5)}" y="${T0+4*RH+27}" font-family="Instrument Serif" font-style="italic" font-size="20" fill="#f0c060">← the busy summer of ’25</text>`;
-  g+='</g>';XS.forEach((s,i)=>{const on=gxSel&&gxSel[0]==='r'&&gxSel[1]===i;g+=`<text x="20" y="${T0+i*RH+28}" font-family="IBM Plex Mono" font-size="13" font-weight="500" fill="${on?'#19e6a2':'#e9e4d6'}" class="gtl" data-i="${i}" style="cursor:pointer">${s[0]}</text>`});
-  g+=`<text x="20" y="${ey+5}" font-family="IBM Plex Mono" font-size="12" fill="#9a9fae">RELEASES</text>`;
-  host.innerHTML=`<svg viewBox="0 0 ${Wd} ${Ht}" role="group" aria-label="Timing diagram of roles, 2022 to 2026">${g}</svg>`}
-function gxZoom(a,b){cancelAnimationFrame(gxAnim);const s0=gx0,s1=gx1,t0=performance.now(),D0=matchMedia('(prefers-reduced-motion: reduce)').matches?1:650;
+  XS.forEach((s,i)=>{const y=AX+i*RH,hi=y+RH*.27,lo=y+RH*.73,a=X(s[3]),b=X(s[4]),k=Math.min(8,RH*.12),w=b-a,on=sel('r',i),tx=Math.max(a+k+8,L+8),room=b-k-tx,
+      t1=room>s[2].length*7.6+8,t2=room>s[2].length*7.6+s[5].length*7+30;
+    g+=`<g class="gtrow${on?' on sel':''}" data-i="${i}" style="--c:${XC[i]}"><rect x="${L}" y="${y}" width="${TW}" height="${RH}" fill="transparent"/><rect class="hi" x="${a}" y="${hi}" width="${Math.max(0,w)}" height="${lo-hi}"/><path class="w" d="M${L-40} ${lo} H${a-k} L${a+k} ${hi} H${b-k} L${b+k} ${lo} H${Wd+40}"/>${t1?`<text class="gxin" x="${tx}" y="${(hi+lo)/2+4.5}">${gEsc(s[2])}${t2?`<tspan class="d" dx="12">${gEsc(s[5])}</tspan>`:''}</text>`:''}</g>`});
+  const ey=Ht-EV+24;g+=`<line x1="${L}" y1="${ey}" x2="${Wd}" y2="${ey}" stroke="#e9e4d6" stroke-opacity=".22"/>`;
+  const ends=[-1e9,-1e9],dx=XE.map(e=>X(e[0]));XE.map((e,i)=>[dx[i],i]).sort((p,q)=>p[0]-q[0]).forEach(([x,i])=>{const e=XE[i],tw=e[1].length*6.7+10,lx=Math.min(x-6,Wd-R-tw),free=r=>lx-ends[r]>10,row=free(0)?0:free(1)?1:-1;if(row>=0)ends[row]=lx+tw;
+    g+=`<g class="gev${sel('e',i)?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${gEsc(e[1])}, ${gEsc(e[2])}"><line class="gevl" x1="${x}" y1="${AX}" x2="${x}" y2="${ey}" stroke="${e[4]}"/><rect x="${x-14}" y="${ey-16}" width="28" height="32" fill="transparent"/>${row>=0?`<rect x="${lx-4}" y="${ey+12+row*18}" width="${tw+8}" height="18" fill="transparent"/>`:''}<path d="M${x} ${ey-9} L${x+8} ${ey} L${x} ${ey+9} L${x-8} ${ey} Z" fill="${e[4]}"/><text x="${lx}" y="${ey+25+Math.max(0,row)*18}" class="gxe${row<0?' hid':''}">${gEsc(e[1])}</text></g>`});
+  if(GXNOW>gx0&&GXNOW<gx1){const x=X(GXNOW);g+=`<line x1="${x}" y1="${AX}" x2="${x}" y2="${ey}" stroke="#f0c060" stroke-dasharray="3 4" stroke-opacity=".75"/><text x="${x>Wd-R-40?x-5:x+5}" y="${AX+14}" text-anchor="${x>Wd-R-40?'end':'start'}" class="gxnow">NOW</text>`}
+  if(span>3&&!narrow&&X(2025.5)+215<Wd-R)g+=`<text x="${X(2025.5)}" y="${AX+4*RH+RH/2+6}" class="gxnote">← the busy summer of ’25</text>`;
+  g+='</g>';
+  g+=`<rect id="gxsel" y="0" height="${ey}" style="display:none"/><g id="gxcur" style="display:none"><line id="gxcl" y1="${AX}" y2="${ey+12}"/><rect id="gxcb" y="5" height="22" rx="4"/><text id="gxct" y="20"></text></g>`;
+  XS.forEach((s,i)=>{const y=AX+i*RH,on=sel('r',i);g+=`<g class="gtl${on?' on':''}" data-i="${i}"><rect x="0" y="${y}" width="${L}" height="${RH}" fill="transparent"/><rect x="14" y="${y+RH/2-(narrow?5:13)}" width="9" height="9" rx="2" fill="${XC[i]}"/><text x="31" y="${y+RH/2-(narrow?-4:4)}" class="gxn">${gEsc(narrow?s[0].split('_')[0]:s[0])}</text>${narrow?'':`<text x="31" y="${y+RH/2+13}" class="gxo">${gEsc(s[1])}</text>`}</g>`});
+  g+=`<text x="14" y="${ey+4}" class="gxn" fill-opacity=".55">RELEASES</text>`;
+  host.innerHTML=`<svg width="${Wd}" height="${Ht}" viewBox="0 0 ${Wd} ${Ht}" role="group" aria-label="Timing diagram of roles, ${gxFmt(gx0)} to ${gxFmt(gx1)}">${g}</svg>`;
+  const rg=$('gxrange');if(rg)rg.textContent=gxFmt(gx0)+' – '+gxFmt(gx1);
+  gxMini();if(gxCur!=null)gxProbe(gxCur)}
+function gxMini(){const m=$('gxmini');if(!m||!gxGeo)return;const {L,R}=gxGeo,W=Math.max(300,m.clientWidth),H=40,TW=W-L-R,X=t=>L+(t-GXD0)/(GXD1-GXD0)*TW,rh=(H-8)/XS.length;
+  let g=`<text x="14" y="25" class="gxn" fill-opacity=".55">OVERVIEW</text>`;
+  for(let y=2023;y<=2027;y++)g+=`<line x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}" stroke="#e9e4d6" stroke-opacity=".1"/><text x="${X(y)+3}" y="${H-4}" class="gxmt">${y}</text>`;
+  g+=XS.map((s,i)=>`<rect x="${X(s[3])}" y="${4+i*rh}" width="${X(s[4])-X(s[3])}" height="${Math.max(2,rh-1.5)}" rx="1" fill="${XC[i]}" fill-opacity=".75"/>`).join('');
+  g+=XE.map(e=>`<rect x="${X(e[0])-1}" y="2" width="2" height="${H-4}" fill="${e[4]}" fill-opacity=".7"/>`).join('');
+  g+=`<rect class="gxwin" x="${X(gx0)}" y="1" width="${Math.max(4,X(gx1)-X(gx0))}" height="${H-2}" rx="3"/>`;
+  m.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;m._T=x=>GXD0+(x-L)/TW*(GXD1-GXD0)}
+function gxActive(t){return XS.map((s,i)=>t>=s[3]&&t<=s[4]?i:-1).filter(i=>i>=0)}
+function gxProbe(t){gxCur=t;const G=gxGeo,c=$('gxcur'),rd=$('gxread');if(!G||!c||!rd)return;
+  if(t==null||t<gx0||t>gx1){c.style.display='none';rd.hidden=true;gxLive([],-1);return}
+  const x=G.X(t),lb=gxFmt(t),tw=lb.length*7.3+16,bx=Math.min(Math.max(x-tw/2,G.L),G.Wd-G.R-tw);c.style.display='';
+  $('gxcl').setAttribute('x1',x);$('gxcl').setAttribute('x2',x);$('gxcb').setAttribute('x',bx);$('gxcb').setAttribute('width',tw);$('gxct').setAttribute('x',bx+8);$('gxct').textContent=lb;
+  const act=gxActive(t),near=XE.findIndex(e=>Math.abs(G.X(e[0])-x)<10);
+  rd.hidden=false;rd.innerHTML=`<b>${lb}${act.length?` · ${act.length} running`:''}</b>${act.length?act.map(i=>`<span><i style="background:${XC[i]}"></i><em>${gEsc(XS[i][2])}</em> ${gEsc(XS[i][1])}</span>`).join(''):'<span class="dim">Nothing running</span>'}${near>=0?`<span class="ev">◆ ${gEsc(XE[near][1])}</span>`:''}`;
+  rd.style.left=(x>G.Wd*.6?x-16-rd.offsetWidth:x+16)+'px';rd.style.top=(G.AX+10)+'px';gxLive(act,near)}
+function gxLive(rows,ev){document.querySelectorAll('.gtrow,.gtl').forEach(t=>t.classList.toggle('live',rows.includes(+t.dataset.i)));document.querySelectorAll('.gev').forEach(t=>t.classList.toggle('live',+t.dataset.i===ev));
+  document.querySelectorAll('.gxr').forEach(x=>x.classList.toggle('live',(x.dataset.xr!=null&&rows.includes(+x.dataset.xr))||(x.dataset.xe!=null&&+x.dataset.xe===ev)))}
+function gxSet(a,b){cancelAnimationFrame(gxAnim);[gx0,gx1]=gxClamp(a,b);gxDraw()}
+function gxZoom(a,b){[a,b]=gxClamp(a,b);cancelAnimationFrame(gxAnim);const s0=gx0,s1=gx1,t0=performance.now(),D0=gxRM()?1:600;
   const st=n=>{const p=Math.min(1,(n-t0)/D0),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;gx0=s0+(a-s0)*e;gx1=s1+(b-s1)*e;gxDraw();if(p<1)gxAnim=requestAnimationFrame(st)};gxAnim=requestAnimationFrame(st)}
+function gxZoomBy(k){gxStop();const c=gxCur!=null&&gxCur>=gx0&&gxCur<=gx1?gxCur:(gx0+gx1)/2;gxZoom(c-(c-gx0)*k,c+(gx1-c)*k)}
+function gxFitAll(){gxStop();const had=!!gxSel;gxSel=null;gxZoom(...GXFIT);if(had)$('ginsp').innerHTML=gxPanel()}
+function gxStop(){if(gxPlayT==null)return;cancelAnimationFrame(gxPlayRaf);gxPlayT=null;const b=$('gxPlay');if(b){b.setAttribute('aria-pressed','false');b.textContent='▶ Play'}}
+function gxPlay(){if(gxPlayT!=null){gxStop();return}
+  if(gxSel){gxSel=null;$('ginsp').innerHTML=gxPanel()}if(gx0!==GXFIT[0]||gx1!==GXFIT[1])gxZoom(...GXFIT);
+  const b=$('gxPlay');b.setAttribute('aria-pressed','true');b.textContent='❚❚ Pause';
+  const A=GXFIT[0]+.05,B=GXFIT[1]-.02,D0=12000,seenR=new Set(),seenE=new Set();let t0=performance.now()-(gxCur!=null&&gxCur>A&&gxCur<B-.1?(gxCur-A)/(B-A)*D0:0);gxPlayT=A;
+  const st=n=>{if(gxPlayT==null)return;const p=Math.min(1,(n-t0)/D0);gxPlayT=A+(B-A)*p;gxProbe(gxPlayT);
+    gxActive(gxPlayT).forEach(i=>{if(seenR.has(i))return;seenR.add(i);const el=$('ginsp').querySelector(`[data-xr="${i}"]`);if(el)el.scrollIntoView({behavior:gxRM()?'auto':'smooth',block:'nearest'})});
+    XE.forEach((e,i)=>{if(e[0]>gxPlayT||seenE.has(i))return;seenE.add(i);const g=document.querySelector(`.gev[data-i="${i}"]`);if(g){g.classList.remove('ping');void g.getBBox();g.classList.add('ping')}});
+    if(p<1)gxPlayRaf=requestAnimationFrame(st);else gxStop()};
+  gxPlayRaf=requestAnimationFrame(st)}
+function gxBind(){const h=$('gxsvg'),m=$('gxmini');if(!h||h._b)return;h._b=1;
+  const pos=e=>{const r=h.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  h.addEventListener('pointerdown',e=>{const G=gxGeo;if(!G||e.button!==0)return;const [x,y]=pos(e);h._noclick=0;if(x<G.L)return;gxStop();gxDragS={x,a:gx0,b:gx1,mode:y<G.AX?'sel':'pan',moved:false};h.setPointerCapture(e.pointerId)});
+  h.addEventListener('pointermove',e=>{const G=gxGeo;if(!G)return;const [x]=pos(e),S=gxDragS;
+    if(S){if(Math.abs(x-S.x)>4&&!S.moved){S.moved=true;if(S.mode==='pan')h.classList.add('grab')}
+      if(S.moved&&S.mode==='pan'){const dt=-(x-S.x)/G.TW*(S.b-S.a);gxSet(S.a+dt,S.b+dt)}
+      if(S.moved&&S.mode==='sel'){const s=$('gxsel'),a=Math.max(G.L,Math.min(S.x,x)),b=Math.min(G.Wd-G.R,Math.max(S.x,x));s.style.display='';s.setAttribute('x',a);s.setAttribute('width',b-a)}}
+    if(gxPlayT!=null)return;gxProbe(x>=G.L?G.T(x):null)});
+  h.addEventListener('pointerup',e=>{const G=gxGeo,S=gxDragS;gxDragS=null;h.classList.remove('grab');if(!S||!G)return;const [x]=pos(e);
+    if(S.mode==='sel'){$('gxsel').style.display='none';if(S.moved&&Math.abs(x-S.x)>8)gxZoom(G.T(Math.min(x,S.x)),G.T(Math.max(x,S.x)))}
+    if(S.moved)h._noclick=1});
+  h.addEventListener('pointerleave',()=>{if(gxPlayT==null&&!gxDragS)gxProbe(null)});
+  h.addEventListener('wheel',e=>{const G=gxGeo;if(!G)return;e.preventDefault();gxStop();const [x]=pos(e);
+    if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){const d=(e.deltaX||e.deltaY)/G.TW*(gx1-gx0);gxSet(gx0+d,gx1+d);return}
+    const t=G.T(Math.max(G.L,x)),k=Math.exp(e.deltaY*.0018);gxSet(t-(t-gx0)*k,t+(gx1-t)*k);if(x>=G.L)gxProbe(t)},{passive:false});
+  h.addEventListener('dblclick',e=>{if(e.target.closest('.gtrow,.gev,.gtl'))return;gxFitAll()});
+  m.addEventListener('pointerdown',e=>{if(!m._T)return;gxStop();const r=m.getBoundingClientRect(),t=m._T(e.clientX-r.left),sp=gx1-gx0,inside=t>=gx0&&t<=gx1;m._off=inside?t-gx0:sp/2;if(!inside)gxSet(t-sp/2,t+sp/2);m.setPointerCapture(e.pointerId);m._drag=1});
+  m.addEventListener('pointermove',e=>{if(!m._drag)return;const r=m.getBoundingClientRect(),t=m._T(e.clientX-r.left),sp=gx1-gx0;gxSet(t-m._off,t-m._off+sp)});
+  m.addEventListener('pointerup',()=>{m._drag=0});
+  if(gxRO)gxRO.disconnect();if(window.ResizeObserver){gxRO=new ResizeObserver(()=>{if(route==='experience')gxDraw()});gxRO.observe(h)}}
 function gxPanel(){const item=(kind,i,d,title,sub,body,bul,rel)=>{const on=gxSel&&gxSel[0]===kind&&gxSel[1]===i,rp=gxProj(rel);return `<button class="gxr${on?' sel':''}" type="button" data-x${kind}="${i}" aria-expanded="${on}"><span class="d">${gEsc(d)}</span><span><b>${gEsc(title)}${sub?` <small>· ${gEsc(sub)}</small>`:''}</b><span class="p">${gEsc(body)}</span>${on?`${bul.length?`<ul>${bul.map(x=>`<li>${gEsc(x)}</li>`).join('')}</ul>`:''}${rp?`<span class="open" data-xopen="${gEsc(rp.id)}">Open ${gEsc(rp.title)} on the chip →</span>`:''}`:''}</span></button>`};
   return `<div class="gk">TIMING · ${XS.length} roles · ${XE.length} releases ${gxSel?'<button class="gxall" id="gxall" type="button">Show all</button>':''}</div><h2>Experience</h2><p class="gnote">Click a role or release, here or on the diagram. ↑ ↓ to step.</p><div class="gxh">Roles</div>${XS.map((r,i)=>item('r',i,r[5],r[2],r[1],r[6],r[7],r[8])).join('')}<div class="gxh">Releases</div>${XE.map((e,i)=>item('e',i,e[2],e[1],'',e[3],[],e[5])).join('')}`}
-function gxLit(r,e){document.querySelectorAll('.gtrow').forEach(t=>t.classList.toggle('on',+t.dataset.i===r||(!!gxSel&&gxSel[0]==='r'&&gxSel[1]===+t.dataset.i)));document.querySelectorAll('.gev').forEach(t=>t.classList.toggle('on',+t.dataset.i===e||(!!gxSel&&gxSel[0]==='e'&&gxSel[1]===+t.dataset.i)));document.querySelectorAll('.gxr').forEach(x=>x.classList.toggle('hov',(x.dataset.xr!=null&&+x.dataset.xr===r)||(x.dataset.xe!=null&&+x.dataset.xe===e)))}
-function gxPick(kind,i,scroll){gxSel=[kind,i];if(kind==='r'){const s=XS[i],pd=Math.max(.25,(s[4]-s[3])*.25);gxZoom(Math.max(2022.3,s[3]-pd),Math.min(2027.2,s[4]+pd))}else{const e=XE[i];gxZoom(Math.max(2022.3,e[0]-.6),Math.min(2027.2,e[0]+.6))}
+function gxLit(r,e){document.querySelectorAll('.gtrow,.gtl').forEach(t=>t.classList.toggle('on',+t.dataset.i===r||(!!gxSel&&gxSel[0]==='r'&&gxSel[1]===+t.dataset.i)));document.querySelectorAll('.gev').forEach(t=>t.classList.toggle('on',+t.dataset.i===e||(!!gxSel&&gxSel[0]==='e'&&gxSel[1]===+t.dataset.i)));document.querySelectorAll('.gxr').forEach(x=>x.classList.toggle('hov',(x.dataset.xr!=null&&+x.dataset.xr===r)||(x.dataset.xe!=null&&+x.dataset.xe===e)))}
+function gxPick(kind,i,scroll){gxStop();gxSel=[kind,i];if(kind==='r'){const s=XS[i],pd=Math.max(.25,(s[4]-s[3])*.25);gxZoom(Math.max(2022.3,s[3]-pd),Math.min(2027.2,s[4]+pd))}else{const e=XE[i];gxZoom(Math.max(2022.3,e[0]-.6),Math.min(2027.2,e[0]+.6))}
   $('ginsp').innerHTML=gxPanel();const el=$('ginsp').querySelector(kind==='r'?`[data-xr="${i}"]`:`[data-xe="${i}"]`);if(el&&scroll!==false)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}
-document.addEventListener('pointerover',e=>{if(route!=='experience')return;const t=e.target.closest('.gtrow,.gtl'),v=e.target.closest('.gev'),x=e.target.closest('.gxr');if(t)gxLit(+t.dataset.i,-1);else if(v)gxLit(-1,+v.dataset.i);else if(x)x.dataset.xr!=null?gxLit(+x.dataset.xr,-1):gxLit(-1,+x.dataset.xe)});
-document.addEventListener('click',e=>{if(route!=='experience')return;
+document.addEventListener('pointerover',e=>{if(route!=='experience'||gxDragS)return;const t=e.target.closest('.gtrow,.gtl'),v=e.target.closest('.gev'),x=e.target.closest('.gxr');if(t)gxLit(+t.dataset.i,-1);else if(v)gxLit(-1,+v.dataset.i);else if(x)x.dataset.xr!=null?gxLit(+x.dataset.xr,-1):gxLit(-1,+x.dataset.xe);else gxLit(-1,-1)});
+document.addEventListener('click',e=>{if(route!=='experience')return;const h=$('gxsvg');if(h&&h._noclick&&h.contains(e.target)){h._noclick=0;return}
+  if(e.target.closest('#gxPlay')){gxPlay();return}if(e.target.closest('#gxIn')){gxZoomBy(.6);return}if(e.target.closest('#gxOut')){gxZoomBy(1.6);return}if(e.target.closest('#gxFit')){gxFitAll();return}
   const o=e.target.closest('[data-xopen]');if(o){location.hash='#proj-'+o.dataset.xopen;return}
-  if(e.target.id==='gxall'){gxSel=null;gxZoom(2022.5,2027);$('ginsp').innerHTML=gxPanel();return}
+  if(e.target.id==='gxall'){gxFitAll();return}
   const t=e.target.closest('.gtrow,.gtl'),v=e.target.closest('.gev'),x=e.target.closest('.gxr');
-  if(t)gxPick('r',+t.dataset.i);else if(v)gxPick('e',+v.dataset.i);else if(x){x.dataset.xr!=null?gxPick('r',+x.dataset.xr,false):gxPick('e',+x.dataset.xe,false);const el=$('ginsp').querySelector(x.dataset.xr!=null?`[data-xr="${x.dataset.xr}"]`:`[data-xe="${x.dataset.xe}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'})}});
-document.addEventListener('keydown',e=>{if(route!=='experience')return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('comp').open||!$('iov').hidden;if(typing)return;
+  if(t)gxPick('r',+t.dataset.i);else if(v)gxPick('e',+v.dataset.i);else if(x){x.dataset.xr!=null?gxPick('r',+x.dataset.xr,false):gxPick('e',+x.dataset.xe,false);const el=$('ginsp').querySelector(x.dataset.xr!=null?`[data-xr="${x.dataset.xr}"]`:`[data-xe="${x.dataset.xe}"]`);el&&el.scrollIntoView({behavior:gxRM()?'auto':'smooth',block:'center'})}});
+document.addEventListener('keydown',e=>{if(route!=='experience')return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('comp').open||!$('iov').hidden||$('loginDlg').open;if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
   const v=e.target.closest&&e.target.closest('.gev');if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gxPick('e',+v.dataset.i);return}
+  if(e.key==='f'||e.key==='F'){e.preventDefault();gxFitAll();return}
+  if(e.key==='+'||e.key==='='){e.preventDefault();gxZoomBy(.6);return}if(e.key==='-'||e.key==='_'){e.preventDefault();gxZoomBy(1.6);return}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();gxStop();const d=(e.key==='ArrowRight'?.2:-.2)*(gx1-gx0);gxZoom(gx0+d,gx1+d);return}
+  if(e.key===' '&&!(e.target.closest&&e.target.closest('button,a,input,[role=button]'))){e.preventDefault();gxPlay();return}
   if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const all=[...XS.map((_,i)=>['r',i]),...XE.map((_,i)=>['e',i])];let k=gxSel?all.findIndex(a=>a[0]===gxSel[0]&&a[1]===gxSel[1]):-1;k=e.key==='ArrowDown'?Math.min(all.length-1,k+1):Math.max(0,k-1);gxPick(all[k][0],all[k][1])});
-
 /* ---------- About: its own format, with the shelf and the places map ---------- */
 let gShelfT='book';
 const gPlaces=[[11,5,'#e0533d','Place A',14,2],[6,3,'#f0c060','Place B',3,1],[3,8,'#19e6a2','Place C',1,1],[9,9,'#4f7cff','Place D',5,0]];
@@ -2456,7 +2576,7 @@ function gRoute(v,id){
   if(work){const p=v==='proj'&&D.projects.find(x=>x.id===id);G.show(p?p.id:null);$('gpname').textContent=p?String(p.title).toUpperCase().replace(/[^A-Z0-9]+/g,'_'):'AA_26';$('ginsp').innerHTML=p?gProject(p):gOverview();$('ginsp').scrollTop=0;return}
   G.wake();
   if(v==='blogs'){$('gpname').textContent='notes/';$('ginsp').innerHTML=gPostPanel();return}
-  if(v==='experience'){$('gpname').textContent='experience.vcd';gxDraw();$('ginsp').innerHTML=gxPanel();return}
+  if(v==='experience'){$('gpname').textContent='experience.vcd';gxStop();gxCur=null;$('ginsp').innerHTML=gxPanel();gxDraw();gxBind();return}
   if(v==='about'){$('gpname').textContent='about.txt';setTimeout(()=>{const f=document.querySelector('#gcase .spine');if(f)gShelfRead(f.getAttribute('href').slice(6));gPlace(0)},0);return}
   if(v==='shelf'){const sh=$('main').querySelector('.shead');if(sh)sh.insertAdjacentHTML('beforebegin','<a class="gback" href="#about">← About</a>');$('main').firstElementChild&&$('main').firstElementChild.classList.add('gpage')}
   if(v==='post'){if(D.posts.some(x=>x.id===id))gPostSel=id;$('main').firstElementChild&&$('main').firstElementChild.classList.add('gpage')}
